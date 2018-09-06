@@ -1,6 +1,6 @@
 본 문서는 coding style을 정의한다.
-# 변수
-## 이름 스타일
+# 변수 naming
+## global vs local
 - global 변수는 함수 이름 앞에 `_`(under bar)를 사용할 것
 - 외부에서 접근 가능한 변수는 under bar를 사용하지 않는다.
 
@@ -9,6 +9,36 @@
 private bool _updated = false;
 public bool initialization = false;
 ```
+
+## 헝가리안 스타일?
+헝가리안 명명법 대신 under bar를 활용한다. 변수 타입은 intellisense기능을 이용해서 확인한다.
+```
+bool bMeasResults = false;   // bad
+bool meas_results = false;   // good
+```
+
+## Naming length
+변수가 사용되는 구간이 짧으면 length를 짧게, 길면 length를 길게 작성한다.
+```
+CMyDB current_user_db = new CMyDB;
+// current_user_db는 전체 구간에서 사용하므로 이름이 길다.
+
+for (int i = 0; i < val.length; i++)
+{
+    current_user_db.val.enqueue(name_arr[i]);
+    : // i는 for 구문 안에서만 사용되므로 이름이 짧다.
+}
+
+
+```
+
+## control 이름
+control class + _ + 이름 순으로 작성한다.
+```
+label_user_name.txt = "kim";
+```
+
+# 함수
 
 # 주석
 ## 함수 설명
