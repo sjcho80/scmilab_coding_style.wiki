@@ -12,3 +12,7 @@
 >analog_ctrl.cs
 >- 수정 1
 >- 수정 2
+
+# 버전 관리할 file 목록
+- 불필요한 파일은 업로드하지 않는다. .gitignore를 활용할 것
+- commit 전 diff로 수정 내역 점검한다.
