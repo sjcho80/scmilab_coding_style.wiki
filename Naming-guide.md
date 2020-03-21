@@ -16,7 +16,7 @@
  nud - NumeircUpDown     pic - PictureBox              prg - ProgressBar 
  rdo - RadioButton       rtx - RichTextBox             txt - TextBox 
  tip - ToolTip           tvw - TreeView                wbs - WebBrowser 
- pnl - Panel
+ pnl - Panel             dgv - DataGridView     
 ```
 데이터 리스트 뷰의 이름은 `lvw_data_static` 처럼 정의한다. 자주 사용되지 않는 컨트롤의 경우, 원래 이름을 온전히 사용한다.
 
