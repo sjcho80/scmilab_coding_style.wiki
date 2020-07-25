@@ -9,7 +9,7 @@ Visual studio, dot net, SQLite, NI Measurement studio 등과 관련된 topic을 
 
 [DPI regedit](https://code4ward.net/2016/11/29/visual-studio-winforms-designer-on-highdpi/)
 
-# 프로그램 배포
+# 2. 프로그램 배포
 
 ## Measurement studio
 NI DAQ를 사용하는 application을 배포 할 경우, library dll 참조와 관련하여 복잡한 문제가 발생한다. 이 문제는 32bit/64bit dll 참조와 관련하여 복잡하게 얽혀 있으므로 단순히 dll을 복사 (nianalys.dll 등)해서는 해결할 수 없다.
