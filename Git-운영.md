@@ -14,8 +14,8 @@ Tortorise Git을 사용한다.
 
 ## 브랜치 생성 및 병합 (Merge)
 1. Master에서 브랜치 work1 (crate branch work1)를 생성한다.
-2. work1 브랜치에서 작업을 한다.3
-3. 작업을 하는 동안, 다른 브랜치 (work 2, ..., work N)에서 작업을 완료, 마스터에 push하여 코드 변화가 일어난다.
+2. work1 브랜치에서 작업을 한다.
+3. 다른 브랜치 (work 2, ..., work N)에서 작업이 완료, 마스터에 병합하여 코드 마스터 코드의 변화가 발생한다.
 4. 브랜치에서 작업이 완료되면, 마스터 브랜치를 선택하여 (merge from Master) 병합한다.
 5. 현재 브랜치를 **Master로 변경 (checkout to master) 한다**.
 6. 그 후 work1 브랜치를 병합 한다(Merge from work1).
