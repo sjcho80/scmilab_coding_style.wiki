@@ -22,3 +22,10 @@ https://stackoverflow.com/questions/21384067/unable-to-load-dll-file-exception-0
 
 NI installer는 일반 installer에 비해 기능이 많이 부족한데, 이 경우 프로그램은 다른 install 프로그램으로 작성하고, NI installer 파일만 따로 배포할 수도 있다.
 
+# 3. 문법 체크
+문법은 visual studio spell checker를 이용하여 점검할 것
+* 도구 -> Spell checker에서 global spell checker configuration에서 설정
+  * General settings에서 Ignored Character Class에서 Ignore words containing non-ASCII character 체크
+  * Ignored Words에 검사하지 않을 문법 (e.g. sma-3000 등) 추가할 것
+
+[Visual studio spell checker](https://marketplace.visualstudio.com/items?itemName=EWoodruff.VisualStudioSpellChecker)
