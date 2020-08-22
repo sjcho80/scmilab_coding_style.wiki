@@ -1,4 +1,8 @@
 본 문서는 coding style을 정의한다.
+
+# 맞춤법
+주석, 변수명 작성 시 맞춤법을 지키자. 특히 영어 출력 시 팀장 또는 전문가에게 검수받고 사용할 것.
+
 # 변수 naming
 ## global vs local
 - global 변수는 함수 이름 앞에 `_`(under bar)를 사용할 것
