@@ -1,4 +1,4 @@
-SCMI Lab에서는 Git를 사용하여 소스코드를 버전관리한다.
+본 문서는 Git 운영방법에 대해 서술한다.
 
 저장소 (repository)를 어떻게 운영할 것인가는 매우 중요하다. 저장소는 다락방처럼 아무 물건을 아무렇게 집어넣는 곳이 아니다. 저장소는 적절한 시기에, 적절한 코드를 적절한 기록과 함께 저장해야 한다. 저장소 운영은 룰이 있어야 하고, 팀원은 그 룰을 따라야 한다. 규칙을 정하고, 엄격하게 운영해야 한다.
 
@@ -6,44 +6,40 @@ SCMI Lab에서는 Git를 사용하여 소스코드를 버전관리한다.
 
 사람은 항상 실수를 할 수 있다는 것을 감안하자. 하지만 이는 실수를 해도 좋다는 뜻은 아니다.
 
-# 버전 관리 시점
+# 1. 버전 관리
 하나의 기능을 구현 후 commit 한다. 연관없는 기능을 동시에 작업 후 업로드 한다면, 이상 발생 시 코드의 추적이 힘들어진다.
 - 불필요한 파일 업로드 하지 말 것. 작업을 하다보면 의미없는 코드 (줄 간격 조정 등)로 수정된 파일로 인식되는 경우가 있는데, 이 경우 revert 시킨 후 업로드 하자.
 - 코드를 commit 하기 전, diff 기능을 활용, 내가 어떤 부분을 수정했는지 점검하자.
 
-# Tool
-다양한 툴이 있지만, GUI interface를 지원하는 Tortorise Git을 사용한다. Prompt type툴은 권장하지 않는데, 프로젝트에 참가하는 사람이 모두 Git 명령어에 익숙하지 않기 때문이다. 특히 하드웨어를 전공으로 한 사람에게는 이런 툴이 익숙하지 않다.
+# 2. Tool
+다양한 툴이 있지만, GUI interface를 지원하는 Tortoise Git을 사용한다. Prompt type툴은 권장하지 않는데, 프로젝트에 참가하는 사람이 모두 Git 명령어에 익숙하지 않기 때문이다. 특히 하드웨어를 전공으로 한 사람에게는 이런 툴이 익숙하지 않다.
 
-# Branch
-브랜치를 잘 운영하는 것은 버전 관리에 매우 중요하다. 모든 브랜치의 생성 및 삭제는 오직 팀장이 권한을 가진다. 또한 브랜치는 다음 4가지 카테고리를 가진다.
-1. 메인 브랜치
- - Master 브랜치
+# 3. Branch/tag
+만약 모든 사람이 master 브랜치에서 작업을 한다면, 너무 잦은 commit에 의해 소스 코드의 추적이 힘들어 진다. 따라서 코드를 큰 줄기로 분할하여 관리하는 것을 브랜치라고 한다. 브랜치는 조금 어려울 수 있지만, Git의 핵심이므로 반드시 기능에 대해 잘 숙지하도록 하자.
 
-마스터 브랜치는 항상 배포가 가능해야 한다.
+## 3.1 브랜치의 종류
+ - master: 항상 배포 가능하도록 유지되는 브랜치 (tag로 버전 관리)
+ - hotfix: master에서 생성, 버그 등 긴급한 수정을 적용한 브랜치
+ - develop: 개발이 진행되는 브랜치.
+ - feature: develop에서 생성, 특정 작업 (issue)을 실시하는 브랜치.
 
- - Develop 브랜치
-
-개발이 진행되는 브랜치.
-
-2. 피처 브랜치
-Develop 브랜치에서 분하하여 특정 작업을 실시한 후, 다시 develop으로 병합한다.
-3. 릴리스 브랜치
-Release를 위한 버그 수정 및 관리 브랜치. 브랜치 이름 앞에 release-를 붙인다.
+### feature 브랜치
+develop 브랜치에서 분하하여 특정 작업을 실시한 후, 다시 develop으로 병합한다. 작명법은 다음과 같다.
 ```
-release-v1.0.1
+feature/beta/database-upgrade
 ```
-
-4. 핫픽스 브랜치
+### 핫픽스 브랜치
 배포한 버전에 긴급하게 수정을 해야 할 필요가 있을 경우 master 브랜치에서 분기한다. 브랜치 이름에 hotfix-를 붙인다. 핫픽스 브랜치는 가능한 간단한 수정만 한다.
 ```
 hotfix-v1.0.1
 ```
+### Tag
+Master 브랜치에서 배포가 발생했을 때 tag를 추가한다.
+```
+release-v1.0.1
+```
 
-[토픽 브랜치와 통합 브랜치에서의 작업 흐름 파악하기](https://backlog.com/git-tutorial/kr/stepup/stepup1_5.html)
-
-[A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/)
-
-## 브랜치 생성 및 병합 (Merge)
+## 3.2 브랜치 생성 및 병합 (Merge)
 1. Master에서 브랜치 work1 (crate branch work1)를 생성한다.
 2. work1 브랜치에서 작업을 한다.
 3. 다른 브랜치 (work 2, ..., work N)에서 작업이 완료, 마스터에 병합하여 코드 마스터 코드의 변화가 발생한다.
@@ -51,12 +47,22 @@ hotfix-v1.0.1
 5. 현재 브랜치를 **Master로 변경 (checkout to master) 한다**.
 6. 그 후 work1 브랜치를 병합 한다(Merge from work1).
 
+Tortoise git에서는 Pull을 가져와서 병합하기로 번역해두었으니 참고하자
 
-## Log
+## Reference
+[토픽 브랜치와 통합 브랜치에서의 작업 흐름 파악하기](https://backlog.com/git-tutorial/kr/stepup/stepup1_5.html)
+
+[A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/)
+
+# 4. Commit log
 첫 행은 작업 내용을 한 줄로 요약하여 작성한다. 한 줄을 띄우고, 자세한 내용 또는 각 파일 별 수정된 내용을 추가한다.
 >Analog out 제어 기능 추가
 >
 >analog_ctrl.cs
 >- 수정 1
 >- 수정 2
+
+
+
+
 
