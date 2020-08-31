@@ -73,7 +73,24 @@ private bool update_count()
 ```
 
 ## console 출력
-- console 출력은 남용하지 않는다.
+- console 출력은 남용하지 말 것
+
+## using
+`using` 구문은 dll 별로 구분하여 오름차순으로 정렬한다.
+```
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Diagnostics;
+
+using NationalInstruments.Analysis.Math;
+using NationalInstruments.Analysis.Dsp.Filters;
+using NationalInstruments.DAQmx;
+
+using C1.Win.Chart;
+using C1.Win.C1Chart;
+using C1.Win.C1Chart3D;
+```
 
 # class, file
 - 1 file, 1 class 원칙을 준수한다.
