@@ -42,10 +42,20 @@
    pnl - Panel             dgv - DataGridView     
    ```
 
-
 ## 함수 이름
    - Windows event의 경우 뒤에 `_MouseDown`을 붙인다.
+   ```
+   private void Charts_MouseDoubleClick(object sender, MouseEventArgs e)
+   ```
    - Event 받는 경우 처음에 `C_`를 붙인다
+   ```
+   C_CtrlLogUpdated
+   ```
+   - delegate 함수의 경우, `_delegate를 붙인다`
+   ```
+   delegate void LogUpdate_delegate(string log, LogEventArg.LogKinds kinds);
+   private void LogUpdate(string log, LogEventArg.LogKinds kinds)
+   ```
 
 ## 주석
    - 모든 함수/변수는 intellisense를 이용하여 (`\\\` 입력) XML 주석을 생성한다.
@@ -66,7 +76,6 @@
 
 ## 기타
    - 주석, 변수명 작성 시 맞춤법을 지키자. 특히 영어 출력 시 팀장 또는 전문가에게 검수받고 사용할 것.
-   - console 출력 남용하지 말 것
    - using 구문의 이름은 내림차순으로 정렬한다.
    ```
    using System;
